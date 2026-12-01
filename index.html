@@ -1,12 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Usama Zubair | Senior Shopify Frontend Developer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Usama Zubair | Senior Shopify Plus Developer</title>
+<meta name="description" content="Senior Shopify Plus developer. Store builds, multi-region stores, migrations to native Shopify, checkout, custom apps and accessibility. Available for agency and contract work.">
+<meta property="og:title" content="Muhammad Usama Zubair | Senior Shopify Plus Developer">
+<meta property="og:description" content="Shopify since 2018. 4.5 years inside a New York Shopify Plus agency, on about 30 brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0; --paper:#ffffff; --ink:#1c1b19; --muted:#5f5b53; --line:#e2ddd3;
+    --accent:#1f5f4a; --accent-soft:#e6efe9; --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:10}
+  .skip:focus{left:8px}
+
+  header.top{position:sticky;top:0;background:rgba(247,245,240,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .brand{font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--ink)}
+
+  .hero{padding:88px 24px 56px}
+  .eyebrow{font:500 13px/1 "IBM Plex Mono",monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin:0 0 20px}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:0}
+  .hero h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
+  .hero p.lead{font-size:20px;color:var(--muted);max-width:60ch;margin:24px 0 32px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:500;text-decoration:none;font-size:16px}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:#000}
+  .btn.ghost{border:1px solid var(--ink);color:var(--ink)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+  .facts div{background:var(--bg);padding:20px}
+  .facts b{display:block;font-family:"Source Serif 4",serif;font-size:26px;font-weight:600}
+  .facts span{color:var(--muted);font-size:15px}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-head h2{font-size:32px}
+  .sec-head p{color:var(--muted);margin:0;max-width:52ch}
+
+  .brands{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:"Source Serif 4",serif;font-size:22px;color:var(--ink)}
+  .brands span{white-space:nowrap}
+  .note{color:var(--muted);font-size:14px;margin-top:20px}
+
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:28px}
+  .card h3{font-size:21px;margin-bottom:10px}
+  .card p{margin:0;color:var(--muted)}
+
+  .case{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:40px;margin-bottom:28px}
+  .case-meta{font:500 13px/1.4 "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:12px}
+  .case h3{font-size:28px;max-width:28ch;margin-bottom:20px}
+  .case-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+  .case h4{font:600 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 10px}
+  .case p{margin:0 0 20px}
+  .case ul{margin:0 0 20px;padding-left:20px}
+  .case li{margin-bottom:8px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .tags span{font:400 13px/1 "IBM Plex Mono",monospace;background:var(--accent-soft);color:var(--accent);padding:7px 10px;border-radius:4px}
+  .honest{border-left:3px solid var(--line);padding-left:14px;color:var(--muted);font-size:15px}
+
+  .fixes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .fix{border-top:2px solid var(--ink);padding-top:16px}
+  .fix h3{font-size:19px;margin-bottom:8px}
+  .fix p{margin:0;color:var(--muted);font-size:16px}
+
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .timeline time{font:400 14px/1.6 "IBM Plex Mono",monospace;color:var(--muted)}
+  .timeline b{display:block}
+  .timeline span{color:var(--muted)}
+
+  .contact{background:var(--ink);color:#f3f1ec;border:0}
+  .contact h2{font-size:clamp(30px,4vw,42px);max-width:20ch}
+  .contact p{color:#c9c4b9;max-width:58ch}
+  .contact a{color:#fff}
+  .contact .btn.primary{background:#f3f1ec;color:var(--ink)}
+  .contact .btn.ghost{border-color:#f3f1ec;color:#f3f1ec}
+  .avail{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px 0}
+  .avail div{border-top:1px solid #4a4741;padding-top:14px}
+  .avail b{display:block;color:#fff;margin-bottom:4px}
+  .avail span{color:#c9c4b9;font-size:15px}
+  footer{background:var(--ink);color:#8d887e;font-size:14px;padding:24px 0;border-top:1px solid #34322e}
+
+  @media (max-width:800px){
+    nav ul{gap:16px}
+    .facts,.services,.fixes,.avail{grid-template-columns:1fr}
+    .case{padding:26px}
+    .case-grid{grid-template-columns:1fr;gap:0}
+    .timeline li{grid-template-columns:1fr;gap:4px}
+    .hero{padding:56px 24px 40px}
+  }
+  @media (max-width:520px){ nav li:nth-child(2){display:none} }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Usama Zubair</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="eyebrow">Senior Shopify Plus Developer · Lahore, Pakistan</p>
+    <h1>I build and fix Shopify Plus stores for agencies and brands.</h1>
+    <p class="lead">For the last four and a half years I've worked inside a New York Shopify Plus agency, on stores for brands like Oribe, Molton Brown and Re/Done. I pick up existing codebases, work to your process, and ship.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:usamazubair149@gmail.com?subject=Shopify%20project">Email me</a>
+      <a class="btn ghost" href="cv.pdf">Download CV</a>
+    </div>
+    <div class="facts" role="list">
+      <div role="listitem"><b>Since 2018</b><span>building on Shopify</span></div>
+      <div role="listitem"><b>~30 brands</b><span>worked on at agency level since 2022</span></div>
+      <div role="listitem"><b>5 countries</b><span>on one shared codebase (Oribe)</span></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="brands-h">Brands I've worked on</h2></div>
+      <div class="brands">
+        <span>Oribe</span><span>Molton Brown</span><span>Re/Done</span><span>Guest in Residence</span>
+        <span>Revision Skincare</span><span>Fielmann</span><span>Splits59</span><span>Still Here</span><span>USM</span>
+      </div>
+      <p class="note">As a developer at Black &amp; Black Creative (through its Pakistan company, Lifetech Applications). The agency owned these client relationships; I worked on the code.</p>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="services-h">What I can take off your plate</h2>
+        <p>Most of my work is inside someone else's project: an agency's client build, or a brand's in-house store.</p>
+      </div>
+      <div class="services">
+        <div class="card"><h3>Theme builds and features</h3><p>Online Store 2.0 themes from Figma, new sections and modules, PDP and collection page work, cart and mini cart.</p></div>
+        <div class="card"><h3>Moving to native Shopify</h3><p>Scripts to Functions, app metafields to native metafields and metaobjects, old tracking to Web Pixels, checkout.liquid to Checkout Extensibility.</p></div>
+        <div class="card"><h3>Checkout, promotions and apps</h3><p>Discount and gift-with-purchase logic, Global-e, Recharge, Klaviyo, Emarsys, Yotpo and similar, plus small custom apps.</p></div>
+        <div class="card"><h3>Accessibility fixes</h3><p>Working through ADA/WCAG audit lists: keyboard access, focus, screen-reader labels, contrast, alt text and form labels.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-h">Selected work</h2>
+        <p>Four projects, described as they happened. Where no result was measured, I say so instead of making up a number.</p>
+      </div>
+
+      <article class="case" aria-labelledby="c1">
+        <div class="case-meta">Guest in Residence · Custom app · Oct 2026</div>
+        <h3 id="c1">An in-store availability app, from plan to deployment</h3>
+        <div class="case-grid">
+          <div>
+            <h4>The problem</h4>
+            <p>The brand wanted shoppers to see, from the product page, which of its stores had their size in stock. The hard part was making the app behave exactly like the theme's own size selector.</p>
+            <h4>Stack</h4>
+            <div class="tags"><span>Custom Shopify app</span><span>Metaobjects</span><span>Liquid</span><span>JavaScript</span><span>Railway</span></div>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <ul>
+              <li>Wrote the implementation plan and built the app, testing it on a local server before handing it to internal QA.</li>
+              <li><b>Kept the drawer in sync with the PDP size selector.</b> If no size is selected, the drawer opens with every size listed so the shopper can pick one there. If a size is already selected, the drawer opens with that size selected.</li>
+              <li><b>Matched the PDP on reload.</b> The theme's size selector clears on every page reload, so the app clears its selection too. The two never disagree.</li>
+              <li><b>Listed every store per size.</b> Each size shows all the store locations that carry it, not just the first match.</li>
+              <li>Set three stock states: 0–1 units shows out of stock, 2 shows low stock, 3 or more shows in stock. The thresholds live in metaobjects, so the client's team can change them in Shopify admin without a developer.</li>
+              <li>Styled the drawer with the GIR theme's own styles, so it looks like part of the store rather than a third-party widget.</li>
+              <li>Deployed the app to Railway. Token-based deployments weren't enabled on the account yet, so I shipped through the CLI with a manual login.</li>
+              <li>Took it through functional and design QA, then researched placement and logic for the next phase.</li>
+            </ul>
+            <p class="honest">No sales impact was measured at the time of writing.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c2">
+        <div class="case-meta">Oribe · Shopify Plus · US, CA, UK, DE, SE · 2024 – 2026</div>
+        <h3 id="c2">Five country stores, one codebase</h3>
+        <div class="case-grid">
+          <div>
+            <h4>The setup</h4>
+            <p>Oribe runs separate Shopify Plus stores for the US, Canada, UK, Germany and Sweden, all from one shared theme codebase. Every change has to work in five places, with different rules in each.</p>
+            <h4>Stack</h4>
+            <div class="tags"><span>Shopify Plus</span><span>Liquid</span><span>Web Pixels</span><span>Emarsys</span><span>Checkout</span><span>GitHub flow</span></div>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <ul>
+              <li><b>Tracking migration:</b> moved Emarsys tracking to Web Pixels on all five stores. The app only allowed migration after the old tracking code was removed from the live theme. After migrating, the app added its own customer event and our custom event disconnected; a teammate and I reconnected it. Sweden had no new-version option and was handled on its own.</li>
+              <li><b>Regional rules:</b> EU base-price display on mini cart, search, collection pages and homepage modules; Latin-character address validation for Germany; samples placed above the subtotal at checkout in DE, SE and UK; a withdrawal button for the UK store; country-specific email footers.</li>
+              <li><b>Ongoing builds:</b> homepage V2 modules, a reworked PDP main module with new templates for sets and fragrances, holiday and teaser pages, GWP and discount edge cases.</li>
+              <li><b>Team:</b> wrote the onboarding guide for new developers on this codebase: branching from main, sandbox themes for QA, and how the five stores share code.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c3">
+        <div class="case-meta">Revision Skincare · Migration · Jan – Apr 2025</div>
+        <h3 id="c3">Removing a metafield app and moving to native Shopify</h3>
+        <div class="case-grid">
+          <div>
+            <h4>The problem</h4>
+            <p>Product and page content depended on Accentuate, a third-party metafield app. The goal was to move all of it to native Shopify metafields and metaobjects.</p>
+            <h4>Stack</h4>
+            <div class="tags"><span>Metafields</span><span>Metaobjects</span><span>Liquid</span><span>Checkout Extensibility</span></div>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <ul>
+              <li>Moved theme-level fields, PDP and collection page content to native Shopify metafields and metaobjects.</li>
+              <li>Fixed the bugs that came up during the move, and rebuilt a product carousel on the PDP as a static section.</li>
+              <li>Documented every new metafield so the client's team knows where content lives.</li>
+            </ul>
+            <h4>Result</h4>
+            <p>By the end, the pages I worked on used no Accentuate fields at all. Everything ran on native Shopify metafields.</p>
+            <p class="honest">A trade-off I flagged to the client: their physician list at checkout lives in a JSON file used by Checkout Extensibility, and the theme uses a separate file. I found no reliable way to sync them automatically, so the team updates the file when a physician is added.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c4">
+        <div class="case-meta">Guest in Residence, Oribe, Re/Done, Splits59 · Accessibility · 2022 – 2026</div>
+        <h3 id="c4">Working through accessibility issue lists</h3>
+        <div class="case-grid">
+          <div>
+            <h4>The problem</h4>
+            <p>US brands receive accessibility audits and reported issues, and each item needs to be fixed in the live theme without breaking the store.</p>
+            <h4>Stack</h4>
+            <div class="tags"><span>WCAG</span><span>ARIA</span><span>Keyboard</span><span>Screen readers</span></div>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <ul>
+              <li><b>Guest in Residence:</b> fixed screen-reader navigation, announcements for unavailable and selected sizes, and notices for the sizing and filter pop-ups. Later fixed an Add to Bag button that didn't work by keyboard.</li>
+              <li><b>Oribe EMEA:</b> fixed scan results for missing alt text, linked-image alt text, low contrast, a broken collection image and missing form labels.</li>
+              <li><b>Splits59:</b> fixed focus management. <b>Re/Done:</b> worked on a full ADA audit.</li>
+              <li>Earlier, built accessible cart, mini cart and checkout for Guest in Residence's 2022 launch.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="fixes-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fixes-h">A few bugs worth telling</h2>
+        <p>Shorter stories. Most of the job is finding why something broke.</p>
+      </div>
+      <div class="fixes">
+        <div class="fix"><h3>Zero-value orders through a GWP loophole</h3><p>On Costa Brazil, a gift-with-purchase setup let customers check out with several free items and a zero total. I closed it.</p></div>
+        <div class="fix"><h3>"Select a Size" on a button that should add to cart</h3><p>On Guest in Residence, the cart drawer and PDP shared the same classes, so the script picked up the drawer's button. Fixed the script so it targets the right button.</p></div>
+        <div class="fix"><h3>Only the last promo code counted</h3><p>On Revision Skincare, the cart accepted several codes but checkout applied only the last one. I reproduced it and reported the exact behaviour to the team.</p></div>
+        <div class="fix"><h3>Prices in the wrong currency</h3><p>For Re/Done's Global-e setup, switched PDP price, cart drawer subtotal and cart page to <code>money_with_currency</code> so international shoppers see the right currency.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
+      <ol class="timeline">
+        <li><time>May 2022 – now</time><div><b>Senior Shopify Developer · Lifetech Applications / Black &amp; Black Creative</b><span>Shopify Plus agency, New York. Store builds, migrations, checkout, apps and accessibility for about 30 brands.</span></div></li>
+        <li><time>Dec 2018 – May 2022</time><div><b>Freelance Shopify Developer · IsoSpec Health</b><span>Theme from scratch for a US brand, checkout setups and state-by-state tax logic.</span></div></li>
+        <li><time>Mar 2021 – May 2022</time><div><b>Shopify Developer · Diginordic</b><span>Features and updates for UK Shopify stores.</span></div></li>
+        <li><time>Sep 2020 – Mar 2021</time><div><b>Shopify Developer · Aiva Labs</b><span>Four Shopify stores for Canadian clients, built from Figma.</span></div></li>
+        <li><time>Aug 2019 – Sep 2020</time><div><b>Development Team Lead · Itio City</b><span>Led front-end delivery and a small team.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Need another Shopify developer on a project?</h2>
+      <p>I work with agencies as a white-label developer and with brands on contract. Happy to start with a small paid task so you can see how I work.</p>
+      <div class="avail">
+        <div><b>Agencies</b><span>White-label development under your brand, on your process and tools.</span></div>
+        <div><b>Brands and teams</b><span>Part-time contract or remote role.</span></div>
+        <div><b>Time zone</b><span>PKT (UTC+5). Can overlap with UK and EU working hours; used to async work with US teams.</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="mailto:usamazubair149@gmail.com?subject=Shopify%20project">usamazubair149@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/muhammad-usama-zubair/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Muhammad Usama Zubair. Brand names belong to their owners.</div></footer>
+</body>
 </html>
